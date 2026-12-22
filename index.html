@@ -13,9 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <style>
-  html, body { margin: 0; height: 100%; background: #F7EFE4; overflow: hidden; }
+  /* 넓은 화면(PC)에서는 게임을 휴대폰 세로 비율로 가운데에 모으고, 양옆은 어둡게 둡니다. */
+  html, body { margin: 0; height: 100%; background: #3A2C25; overflow: hidden; }
+  body { background: radial-gradient(ellipse at 50% 42%, #6B5548 0%, #3A2C25 78%); }
   body { font-family: "Jua", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #7A6354; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #F7EFE4; outline: none; touch-action: none; }
+  #game { position: fixed; top: 0; bottom: 0; left: 0; right: 0; margin: 0 auto; height: 100%; width: min(100vw, calc(100vh * 0.5625)); width: min(100vw, calc(100dvh * 0.5625)); display: block; background: #F7EFE4; outline: none; touch-action: none; }
+  @media (min-aspect-ratio: 9/16) { #game { box-shadow: 0 0 0 5px rgba(247, 239, 228, .14), 0 0 70px rgba(0, 0, 0, .5); } }
   #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #F7EFE4; transition: opacity .5s; }
   #loading.done { opacity: 0; pointer-events: none; }
   #title { font-size: 34px; }
@@ -43,7 +46,7 @@
 </script>
 <script>
   // 새로 올릴 때마다 바뀌는 번호 (예전 파일이 남아 보이지 않게)
-  const BUILD = "202612220932";
+  const BUILD = "202612221020";
   document.write('<script src="Build/game.loader.js?v=' + BUILD + '"><\/script>');
 </script>
 <script>
